@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="AFTERDARK private local media player">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>AFTERDARK</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div><div class="brand">AFTERDARK</div><div class="tagline">PRIVATE MEDIA · YOUR DEVICE</div></div>
+      <button id="lockBtn" class="icon-btn" aria-label="Lock app">⌑</button>
+    </header>
+
+    <section id="ageGate" class="gate hidden">
+      <div class="moon">☾</div>
+      <h1>AFTERDARK</h1>
+      <p>This app is intended for adults 18 and older. Continue only if you are an adult and will access lawful content featuring consenting adults.</p>
+      <button id="confirmAge" class="primary">I AM 18 OR OLDER</button>
+      <small>Self-attestation only; this is not formal age verification.</small>
+    </section>
+
+    <section id="lockScreen" class="gate hidden">
+      <div class="moon">◈</div><h2>Library locked</h2>
+      <p>Enter your private app passcode.</p>
+      <input id="pinInput" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="Passcode" type="password">
+      <button id="unlockBtn" class="primary">Unlock</button>
+      <button id="resetPinBtn" class="quiet">Set up / reset passcode</button>
+      <small id="lockMessage"></small>
+    </section>
+
+    <section id="mainView" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="library">Library</button>
+        <button class="tab" data-tab="online">Online</button>
+        <button class="tab" data-tab="privacy">Privacy</button>
+      </nav>
+
+      <section id="libraryPanel" class="panel">
+        <div class="section-head"><div><h2>Your library</h2><p>Private videos stored on this device</p></div>
+          <label class="primary file-label">＋ Import<input id="filePicker" type="file" accept="video/*" multiple hidden></label>
+        </div>
+        <input id="search" class="search" placeholder="Search your videos">
+        <div id="videoList" class="video-list"></div>
+        <p class="footnote">Imported files are copied into this browser's private site storage. Clearing Safari website data can erase them. Keep your original files backed up.</p>
+      </section>
+
+      <section id="onlinePanel" class="panel hidden">
+        <h2>Online playback</h2>
+        <p>Open a legal video website, or play a direct media URL supported by Safari.</p>
+        <label class="field-label" for="onlineUrl">Website or media address</label>
+        <input id="onlineUrl" class="search" type="url" inputmode="url" placeholder="https://example.com/video.mp4">
+        <div class="button-row">
+          <button id="openSite" class="secondary">Open website in Safari</button>
+          <button id="playStream" class="primary">Play direct stream</button>
+        </div>
+        <div id="onlinePlayerWrap" class="player-wrap hidden"><video id="onlinePlayer" controls playsinline></video></div>
+        <p class="footnote">Websites may collect data under their own privacy policies. AFTERDARK does not bypass logins, subscriptions, DRM, paywalls or access restrictions. Direct streams must be compatible with Safari.</p>
+      </section>
+
+      <section id="privacyPanel" class="panel hidden">
+        <h2>Privacy & security</h2>
+        <div class="privacy-card"><strong>Local-first storage</strong><span>Videos and library metadata remain in this browser's site storage.</span></div>
+        <div class="privacy-card"><strong>No account or analytics</strong><span>This starter contains no advertising or analytics SDK.</span></div>
+        <div class="privacy-card"><strong>App passcode</strong><span>Use a local passcode to hide the interface. This is not equivalent to iOS Face ID or encrypted vault storage.</span></div>
+        <button id="changePin" class="secondary wide">Set / change passcode</button>
+        <button id="lockNow" class="quiet wide">Lock now</button>
+        <button id="clearLibrary" class="danger wide">Delete all imported videos</button>
+        <p class="footnote">For stronger protection, rely on your iPhone passcode, keep iOS updated, and avoid sharing the device. A browser app cannot guarantee that screenshots, browser-level data or external websites remain private.</p>
+      </section>
+    </section>
+
+    <div id="playerModal" class="modal hidden">
+      <div class="modal-head"><button id="closePlayer" class="quiet">← Back</button><span id="playerTitle"></span></div>
+      <video id="localPlayer" controls playsinline></video>
+    </div>
+    <div id="toast" role="status" class="toast hidden"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
